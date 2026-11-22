@@ -10,6 +10,25 @@ const ROOM = 'sample';
 //
 // console.log(posts);
 
+function intToHexColor(num: number): string {
+  const MAX_COLOR = 0x1000000;
+
+  const remainder = ((Math.floor(num) % MAX_COLOR) + MAX_COLOR) % MAX_COLOR;
+
+  const hex = remainder.toString(16).padStart(6, '0');
+
+  return `#${hex}`;
+}
+
+function nameToHexColor(name: string): string {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    hash = (hash + name.charCodeAt(i)) * name.charCodeAt(i);
+    hash |= 0;
+  }
+  return intToHexColor(hash);
+}
+
 async function addPost() {
   const name = (document.getElementById('name-input') as HTMLInputElement).value;
   const text = (document.getElementById('text-input') as HTMLTextAreaElement).value;
@@ -57,7 +76,10 @@ async function showPosts() {
 
   for (const post of posts) {
     const card = template.content.cloneNode(true) as DocumentFragment;
-    (card.querySelector('.name') as HTMLDivElement).textContent = post.name;
+    const name = post.name;
+    const color = nameToHexColor(name);
+    (card.querySelector('.avatar') as HTMLDivElement).style.backgroundColor = color;
+    (card.querySelector('.name') as HTMLDivElement).textContent = name;
     (card.querySelector('.time') as HTMLDivElement).textContent = new Date(
       post.createdAt,
     ).toLocaleTimeString();
