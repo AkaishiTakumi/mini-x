@@ -1,0 +1,33 @@
+{
+  "arrowParens": "avoid",
+  "bracketSameLine": false,
+  "checkIgnorePragma": false,
+  "embeddedLanguageFormatting": "auto",
+  "endOfLine": "lf",
+  "experimentalOperatorPosition": "start",
+  "experimentalTernaries": true,
+  "htmlWhitespaceSensitivity": "css",
+  "jsxSingleQuote": true,
+  "objectWrap": "preserve",
+  "overrides": [
+    {
+      "files": [
+        "*.json",
+        "*.jsonc"
+      ],
+      "options": {
+        "parser": "json"
+      }
+    }
+  ],
+  "printWidth": 88,
+  "proseWrap": "preserve",
+  "quoteProps": "consistent",
+  "semi": true,
+  "singleAttributePerLine": true,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "trailingComma": "all",
+  "useTabs": false,
+  "vueIndentScriptAndStyle": true
+}

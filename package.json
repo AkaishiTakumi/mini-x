@@ -1,0 +1,16 @@
+{
+  "dependencies": {},
+  "devDependencies": {
+    "@types/bun": "^1.4.5"
+  },
+  "name": "mini-x",
+  "private": true,
+  "scripts": {
+    "typecheck": "bun check",
+    "lint": "bun fmt -c \"**/*.ts\" \"**/*.tsx\" \"**/*.js\" \"**/*.jsx\"",
+    "format": "bun fmt \"**/*.ts\" \"**/*.tsx\" \"**/*.js\" \"**/*.jsx\""
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}

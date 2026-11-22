@@ -1,0 +1,5 @@
+# パッケージ
+node_modules
+
+# ドキュメント
+.docs/prompt.md
