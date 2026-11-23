@@ -457,3 +457,7 @@ main {
 .like-btn:hover::after {
   background: color-mix(in srgb, var(--like) 10%, transparent);
 }
+
+.like-btn.liked {
+  color: var(--like);
+}

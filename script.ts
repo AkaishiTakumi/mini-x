@@ -10,6 +10,8 @@ const ROOM = 'sample';
 //
 // console.log(posts);
 
+const likedPosts: number[] = [];
+
 function intToHexColor(num: number): string {
   const MAX_COLOR = 0x1000000;
 
@@ -46,6 +48,7 @@ async function addPost() {
 
 async function addLike(id: number) {
   await fetch(API + '/posts/' + id + '/like?room=' + ROOM, { method: 'POST' });
+  likedPosts.push(id);
   showPosts();
 }
 
@@ -86,12 +89,13 @@ async function showPosts() {
     (card.querySelector('.text') as HTMLDivElement).textContent = post.text;
 
     (card.querySelector('.like-count') as HTMLDivElement).textContent = post.likes;
-    (card.querySelector('.like-btn') as HTMLButtonElement).addEventListener(
-      'click',
-      function () {
-        addLike(post.id);
-      },
-    );
+    const likeBtn = card.querySelector('.like-btn') as HTMLButtonElement;
+    likeBtn.addEventListener('click', function () {
+      addLike(post.id);
+    });
+    if (likedPosts.includes(post.id)) {
+      likeBtn.classList.add('liked');
+    }
 
     timeline.appendChild(card);
   }
