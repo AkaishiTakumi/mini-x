@@ -1,3 +1,5 @@
+import type { Post } from './server';
+
 const API = 'http://localhost:8000';
 const ROOM = 'sample';
 
@@ -71,9 +73,9 @@ async function textLimit() {
 
 async function showPosts() {
   const res = await fetch(API + '/posts?room=' + ROOM);
-  const posts = await res.json();
+  const posts: Post[] = await res.json();
 
-  const timeline = document.getElementById('timeline') as HTMLDivElement;
+  const timeline = document.getElementById('timeline') as HTMLUListElement;
   const template = document.getElementById('post-template') as HTMLTemplateElement;
   timeline.innerHTML = '';
 
@@ -82,18 +84,20 @@ async function showPosts() {
     const name = post.name;
     const color = nameToHexColor(name);
     (card.querySelector('.avatar') as HTMLDivElement).style.backgroundColor = color;
-    (card.querySelector('.name') as HTMLDivElement).textContent = name;
-    (card.querySelector('.time') as HTMLDivElement).textContent = new Date(
+    (card.querySelector('.name') as HTMLSpanElement).textContent = name;
+    (card.querySelector('.time') as HTMLSpanElement).textContent = new Date(
       post.createdAt,
     ).toLocaleTimeString();
-    (card.querySelector('.text') as HTMLDivElement).textContent = post.text;
+    (card.querySelector('.text') as HTMLParagraphElement).textContent = post.text;
 
-    (card.querySelector('.like-count') as HTMLDivElement).textContent = post.likes;
+    (card.querySelector('.like-count') as HTMLSpanElement).textContent = String(
+      post.likes,
+    );
     const likeBtn = card.querySelector('.like-btn') as HTMLButtonElement;
     likeBtn.addEventListener('click', function () {
-      addLike(post.id);
+      addLike(Number(post.id));
     });
-    if (likedPosts.includes(post.id)) {
+    if (likedPosts.includes(Number(post.id))) {
       likeBtn.classList.add('liked');
     }
 
