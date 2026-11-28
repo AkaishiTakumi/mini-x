@@ -131,6 +131,16 @@ export default function App() {
     showPosts();
   }, []);
 
+  useEffect(() => {
+    const timerId = globalThis.setInterval(() => {
+      showPosts();
+    }, 10000);
+
+    return () => {
+      globalThis.clearInterval(timerId);
+    };
+  }, []);
+
   return (
     <>
       <Header />
