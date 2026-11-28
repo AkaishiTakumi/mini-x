@@ -287,5 +287,3 @@ const server = Bun.serve({
 });
 
 console.log(`ミニX を ${server.url} で起動しました`);
-
-export type { Post };
