@@ -1,17 +1,5 @@
 import index from './index.html';
-
-type Post = {
-  id: string;
-  name: string;
-  text: string;
-  likes: number;
-  createdAt: string;
-};
-
-declare global {
-  var rooms: Map<string, Post[]>;
-  var listeners: Map<string, Set<ReadableStreamDefaultController<string>>>;
-}
+import type { Post } from './types';
 
 const MAX_NAME_LENGTH = 20;
 const MAX_TEXT_LENGTH = 140;
@@ -299,3 +287,5 @@ const server = Bun.serve({
 });
 
 console.log(`ミニX を ${server.url} で起動しました`);
+
+export type { Post };
