@@ -132,12 +132,14 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const timerId = globalThis.setInterval(() => {
+    const eventSource = new EventSource(API + '/posts/events?room=' + ROOM);
+    eventSource.onmessage = event => {
+      console.log('Received event:', event.data);
       showPosts();
-    }, 10000);
+    };
 
     return () => {
-      globalThis.clearInterval(timerId);
+      eventSource.close();
     };
   }, []);
 
