@@ -8,11 +8,6 @@ type Post = {
   createdAt: string;
 };
 
-declare global {
-  var rooms: Map<string, Post[]>;
-  var listeners: Map<string, Set<ReadableStreamDefaultController<string>>>;
-}
-
 const MAX_NAME_LENGTH = 20;
 const MAX_TEXT_LENGTH = 140;
 const MAX_POSTS_PER_ROOM = 200;
