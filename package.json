@@ -8,14 +8,14 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0"
   },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
   "name": "mini-x",
   "private": true,
   "scripts": {
     "typecheck": "bun check",
     "lint": "bun fmt -c \"**/*.ts\" \"**/*.tsx\" \"**/*.js\" \"**/*.jsx\"",
     "format": "bun fmt \"**/*.ts\" \"**/*.tsx\" \"**/*.js\" \"**/*.jsx\""
-  },
-  "peerDependencies": {
-    "typescript": "^7"
   }
 }
