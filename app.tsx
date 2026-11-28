@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import icon from './icon.svg';
 import { nameToHexColor, textLimit } from './script';
-import type { Post } from './server';
+import type { Post } from './types';
 
 const API = 'http://localhost:8000';
 const ROOM = 'sample';

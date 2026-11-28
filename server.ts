@@ -1,12 +1,5 @@
 import index from './index.html';
-
-type Post = {
-  id: string;
-  name: string;
-  text: string;
-  likes: number;
-  createdAt: string;
-};
+import type { Post } from './types';
 
 const MAX_NAME_LENGTH = 20;
 const MAX_TEXT_LENGTH = 140;
