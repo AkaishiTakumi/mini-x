@@ -181,6 +181,19 @@ main {
   background: var(--hover);
 }
 
+.search-header {
+  display: flex;
+  align-items: center;
+}
+
+.back-btn {
+  height: 44px;
+}
+
+.search-box-container {
+  flex: auto;
+}
+
 .search-box {
   display: flex;
   align-items: center;
