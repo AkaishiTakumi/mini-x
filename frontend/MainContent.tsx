@@ -6,7 +6,7 @@ import { nameToHexColor, textLimit } from './script';
 const API = 'http://localhost:8000';
 const ROOM = 'sample';
 
-const likedPosts: number[] = [];
+const likedPosts: string[] = [];
 
 export default function MainContent() {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -95,7 +95,7 @@ export default function MainContent() {
     showPosts();
   }
 
-  async function addLike(id: number) {
+  async function addLike(id: string) {
     await fetch(API + '/posts/' + id + '/like?room=' + ROOM, { method: 'POST' });
     likedPosts.push(id);
     showPosts();
@@ -140,7 +140,7 @@ export default function MainContent() {
 
           <button
             className='like-btn'
-            onClick={() => addLike(Number(post.id))}
+            onClick={() => addLike(post.id)}
           >
             <span className='like-count'>{post.likes}</span>
           </button>
