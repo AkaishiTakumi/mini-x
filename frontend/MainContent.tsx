@@ -115,13 +115,13 @@ export default function MainContent() {
   }, []);
 
   return (
-    <main className='main-contents'>
+    <>
       <Header />
       <Compose />
       <Timeline
         posts={posts}
         showPosts={showPosts}
       />
-    </main>
+    </>
   );
 }
