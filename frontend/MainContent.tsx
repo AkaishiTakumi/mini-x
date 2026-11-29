@@ -60,9 +60,7 @@ export default function MainContent() {
             id='text-input'
             placeholder='ポストしましょう'
             onInput={() => textLimit()}
-            onKeyDown={e => {
-              handleKeyDown(e);
-            }}
+            onKeyDown={e => handleKeyDown(e)}
             value={text}
             onChange={e => setText(e.target.value)}
           ></textarea>

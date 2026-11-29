@@ -7,10 +7,19 @@ import { API, ROOM } from './script';
 
 export default function SearchMain() {
   const [posts, setPosts] = useState<Post[]>([]);
-  const [searchParams, setSearchParams] = useSearchParams();
+
+  const [searchParams] = useSearchParams();
+  const searchWord = searchParams.get('q') || '';
+
+  const [query, setQuery] = useState('');
   const navigate = useNavigate();
-  const query = searchParams.get('q') ?? '';
-  const [input, setInput] = useState(query);
+
+  function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      navigate(`/search?q=${encodeURIComponent(query)}`);
+    }
+  }
 
   function SearchHeader() {
     return (
@@ -23,25 +32,17 @@ export default function SearchMain() {
           戻る
         </button>
         {/* 検索ボックス */}
-        <form
-          className='search-box'
-          onSubmit={event => {
-            event.preventDefault();
-          }}
-        >
+        <div className='search-box'>
           <input
             type='search'
+            className='search-input'
             aria-label='ポストを検索'
             placeholder='検索'
-            value={input}
-            onChange={event => {
-              setInput(event.target.value);
-              setSearchParams({
-                q: event.target.value,
-              });
-            }}
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            onKeyDown={e => handleKeyDown(e)}
           />
-        </form>
+        </div>
         {/* 三点リーダー(高度な検索) */}
         <MoreHorizIcon />
       </header>
@@ -51,7 +52,7 @@ export default function SearchMain() {
   async function showPosts() {
     const response = await fetch(API + '/posts?room=' + ROOM);
     const data: Post[] = await response.json();
-    const normalizedQuery = query.trim().toLocaleLowerCase();
+    const normalizedQuery = searchWord.trim().toLocaleLowerCase();
     const matchedPosts =
       normalizedQuery === '' ? data : (
         data.filter(
@@ -65,9 +66,8 @@ export default function SearchMain() {
   }
 
   useEffect(() => {
-    setInput(query);
     showPosts();
-  }, [query]);
+  }, []);
 
   return (
     <>

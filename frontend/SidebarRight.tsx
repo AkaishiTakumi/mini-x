@@ -22,9 +22,7 @@ export default function SidebarRight() {
           placeholder='検索'
           value={query}
           onChange={e => setQuery(e.target.value)}
-          onKeyDown={e => {
-            handleKeyDown(e);
-          }}
+          onKeyDown={e => handleKeyDown(e)}
         />
       </div>
 
