@@ -52,12 +52,14 @@ export default function SearchMain() {
     const response = await fetch(API + '/posts?room=' + ROOM);
     const data: Post[] = await response.json();
     const normalizedQuery = query.trim().toLocaleLowerCase();
-    const matchedPosts = normalizedQuery === ''
-      ? data
-      : data.filter(post => (
-        post.name.toLocaleLowerCase().includes(normalizedQuery)
-        || post.text.toLocaleLowerCase().includes(normalizedQuery)
-      ));
+    const matchedPosts =
+      normalizedQuery === '' ? data : (
+        data.filter(
+          post =>
+            post.name.toLocaleLowerCase().includes(normalizedQuery)
+            || post.text.toLocaleLowerCase().includes(normalizedQuery),
+        )
+      );
 
     setPosts(matchedPosts);
   }
@@ -68,12 +70,12 @@ export default function SearchMain() {
   }, [query]);
 
   return (
-    <div className='search-main'>
+    <>
       <SearchHeader />
       <Timeline
         posts={posts}
         showPosts={showPosts}
       />
-    </div>
+    </>
   );
 }
