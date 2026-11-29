@@ -5,23 +5,28 @@ export default function SidebarRight() {
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
 
+  function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      navigate(`/search?q=${encodeURIComponent(query)}`);
+    }
+  }
+
   return (
     <aside className='sidebar-right'>
-      <form
-        className='search-box'
-        onSubmit={event => {
-          event.preventDefault();
-          navigate(`/search?q=${encodeURIComponent(query)}`);
-        }}
-      >
+      <div className='search-box'>
         <input
           type='search'
+          className='search-input'
           aria-label='ポストを検索'
           placeholder='検索'
           value={query}
-          onChange={event => setQuery(event.target.value)}
+          onChange={e => setQuery(e.target.value)}
+          onKeyDown={e => {
+            handleKeyDown(e);
+          }}
         />
-      </form>
+      </div>
 
       <section className='trends'>
         <h2>いまどうしてる？</h2>
