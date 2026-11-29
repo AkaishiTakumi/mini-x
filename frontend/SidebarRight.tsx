@@ -1,7 +1,27 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router';
+
 export default function SidebarRight() {
+  const [query, setQuery] = useState('');
+  const navigate = useNavigate();
+
   return (
     <aside className='sidebar-right'>
-      <div className='search-box'>検索</div>
+      <form
+        className='search-box'
+        onSubmit={event => {
+          event.preventDefault();
+          navigate(`/search?q=${encodeURIComponent(query)}`);
+        }}
+      >
+        <input
+          type='search'
+          aria-label='ポストを検索'
+          placeholder='検索'
+          value={query}
+          onChange={event => setQuery(event.target.value)}
+        />
+      </form>
 
       <section className='trends'>
         <h2>いまどうしてる？</h2>

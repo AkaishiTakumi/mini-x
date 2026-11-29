@@ -14,6 +14,7 @@ const server = Bun.serve({
 
   routes: {
     '/': index,
+    '/search': index,
     '/posts': {
       GET: getPosts,
       POST: createPost,
