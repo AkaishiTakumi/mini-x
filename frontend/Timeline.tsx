@@ -52,7 +52,12 @@ export default function Timeline({
   return (
     <ul id='timeline'>
       {posts.map(post => {
-        return <PostCard post={post} />;
+        return (
+          <PostCard
+            key={post.id}
+            post={post}
+          />
+        );
       })}
     </ul>
   );

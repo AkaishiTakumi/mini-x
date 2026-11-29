@@ -5,6 +5,44 @@ import type { Post } from '../shared/types';
 import Timeline from './Timeline';
 import { API, ROOM } from './script';
 
+function SearchHeader({
+  query,
+  onQueryChange,
+  onKeyDown,
+  onBack,
+}: {
+  query: string;
+  onQueryChange: (value: string) => void;
+  onKeyDown: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+  onBack: () => void;
+}) {
+  return (
+    <header className='search-header'>
+      {/* 戻るボタン */}
+      <button
+        className='back-btn'
+        onClick={onBack}
+      >
+        戻る
+      </button>
+      {/* 検索ボックス */}
+      <div className='search-box'>
+        <input
+          type='search'
+          className='search-input'
+          aria-label='ポストを検索'
+          placeholder='検索'
+          value={query}
+          onChange={e => onQueryChange(e.target.value)}
+          onKeyDown={onKeyDown}
+        />
+      </div>
+      {/* 三点リーダー(高度な検索) */}
+      <MoreHorizIcon />
+    </header>
+  );
+}
+
 export default function SearchMain() {
   const [posts, setPosts] = useState<Post[]>([]);
 
@@ -19,34 +57,6 @@ export default function SearchMain() {
       e.preventDefault();
       navigate(`/search?q=${encodeURIComponent(query)}`);
     }
-  }
-
-  function SearchHeader() {
-    return (
-      <header className='search-header'>
-        {/* 戻るボタン */}
-        <button
-          className='back-btn'
-          onClick={() => navigate(-1)}
-        >
-          戻る
-        </button>
-        {/* 検索ボックス */}
-        <div className='search-box'>
-          <input
-            type='search'
-            className='search-input'
-            aria-label='ポストを検索'
-            placeholder='検索'
-            value={query}
-            onChange={e => setQuery(e.target.value)}
-            onKeyDown={e => handleKeyDown(e)}
-          />
-        </div>
-        {/* 三点リーダー(高度な検索) */}
-        <MoreHorizIcon />
-      </header>
-    );
   }
 
   async function showPosts() {
@@ -67,11 +77,16 @@ export default function SearchMain() {
 
   useEffect(() => {
     showPosts();
-  }, []);
+  }, [searchWord]);
 
   return (
     <>
-      <SearchHeader />
+      <SearchHeader
+        query={query}
+        onQueryChange={setQuery}
+        onKeyDown={handleKeyDown}
+        onBack={() => navigate(-1)}
+      />
       <Timeline
         posts={posts}
         showPosts={showPosts}
