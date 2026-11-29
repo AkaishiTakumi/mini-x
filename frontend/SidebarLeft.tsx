@@ -1,3 +1,5 @@
+import icon from './images/icon.svg';
+
 export default function SidebarLeft() {
   return (
     <nav className='sidebar-left'>
@@ -11,7 +13,7 @@ export default function SidebarLeft() {
       <div className='nav-account'>
         <img
           className='avatar'
-          src='./images/icon.svg'
+          src={icon}
           alt=''
         />
         <span>あなた</span>
