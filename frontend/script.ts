@@ -1,11 +1,5 @@
-// const posts = [
-//   { name: "たろう", text: "はじめまして！" },
-//   { name: "はなこ", text: "こんにちは～" },
-//   { name: "じろう", text: "ミニX できた 🎉" },
-//   { name: "さぶろう", text: "hello world!" },
-// ];
-//
-// console.log(posts);
+export const API = 'http://localhost:8000';
+export const ROOM = 'sample';
 
 function intToHexColor(num: number): string {
   const MAX_COLOR = 0x1000000;

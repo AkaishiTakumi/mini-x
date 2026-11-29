@@ -1,12 +1,19 @@
 {
   "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.6.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.3"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
   },
   "name": "mini-x",
   "private": true,
@@ -14,8 +21,5 @@
     "typecheck": "bun check",
     "lint": "bun fmt -c \"**/*.ts\" \"**/*.tsx\" \"**/*.js\" \"**/*.jsx\"",
     "format": "bun fmt \"**/*.ts\" \"**/*.tsx\" \"**/*.js\" \"**/*.jsx\""
-  },
-  "peerDependencies": {
-    "typescript": "^7"
   }
 }
