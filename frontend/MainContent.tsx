@@ -27,6 +27,21 @@ export default function MainContent() {
   }
 
   function Compose() {
+    const [name, setName] = useState('');
+    const [text, setText] = useState('');
+
+    function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        handlePost();
+      }
+    }
+
+    function handlePost() {
+      addPost(name, text);
+      setText('');
+    }
+
     return (
       <div className='compose'>
         <img
@@ -40,6 +55,8 @@ export default function MainContent() {
             id='name-input'
             type='text'
             placeholder='名前'
+            value={name}
+            onChange={e => setName(e.target.value)}
           />
 
           <textarea
@@ -48,18 +65,17 @@ export default function MainContent() {
             placeholder='ポストしましょう'
             onInput={() => textLimit()}
             onKeyDown={e => {
-              if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                addPost();
-              }
+              handleKeyDown(e);
             }}
+            value={text}
+            onChange={e => setText(e.target.value)}
           ></textarea>
 
           <div id='text-limit'></div>
 
           <button
             id='post-btn'
-            onClick={() => addPost()}
+            onClick={() => handlePost()}
           >
             ポストする
           </button>
@@ -68,10 +84,7 @@ export default function MainContent() {
     );
   }
 
-  async function addPost() {
-    const name = (document.getElementById('name-input') as HTMLInputElement).value;
-    const text = (document.getElementById('text-input') as HTMLTextAreaElement).value;
-
+  async function addPost(name: string, text: string) {
     await fetch(API + '/posts?room=' + ROOM, {
       method: 'POST',
       headers: {
@@ -79,7 +92,6 @@ export default function MainContent() {
       },
       body: JSON.stringify({ name: name, text: text }),
     });
-    (document.getElementById('text-input') as HTMLTextAreaElement).value = '';
     showPosts();
   }
 
