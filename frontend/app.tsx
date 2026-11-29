@@ -127,24 +127,8 @@ export default function App() {
     );
   }
 
-  useEffect(() => {
-    showPosts();
-  }, []);
-
-  useEffect(() => {
-    const eventSource = new EventSource(API + '/posts/events?room=' + ROOM);
-    eventSource.onmessage = event => {
-      console.log('Received event:', event.data);
-      showPosts();
-    };
-
-    return () => {
-      eventSource.close();
-    };
-  }, []);
-
-  return (
-    <div className='layout'>
+  function SidebarLeft() {
+    return (
       <nav className='sidebar-left'>
         <div className='wordmark'>XYZABC</div>
         <a className='nav-item nav-home'>ホーム</a>
@@ -162,12 +146,11 @@ export default function App() {
           <span>あなた</span>
         </div>
       </nav>
-      <main>
-        <Header />
-        <Compose />
-        <Timeline />
-      </main>
+    );
+  }
 
+  function SidebarRight() {
+    return (
       <aside className='sidebar-right'>
         <div className='search-box'>検索</div>
 
@@ -196,6 +179,34 @@ export default function App() {
           <div className='trend-more'>さらに表示</div>
         </section>
       </aside>
+    );
+  }
+
+  useEffect(() => {
+    showPosts();
+  }, []);
+
+  useEffect(() => {
+    const eventSource = new EventSource(API + '/posts/events?room=' + ROOM);
+    eventSource.onmessage = event => {
+      console.log('Received event:', event.data);
+      showPosts();
+    };
+
+    return () => {
+      eventSource.close();
+    };
+  }, []);
+
+  return (
+    <div className='layout'>
+      <SidebarLeft />
+      <main>
+        <Header />
+        <Compose />
+        <Timeline />
+      </main>
+      <SidebarRight />
     </div>
   );
 }
