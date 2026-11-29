@@ -124,6 +124,8 @@ export default function MainContent() {
     const color = nameToHexColor(name);
     const time = new Date(post.createdAt).toLocaleTimeString();
 
+    const isLiked = likedPosts.includes(post.id);
+
     return (
       <li className='post'>
         <div
@@ -139,7 +141,7 @@ export default function MainContent() {
           <p className='text'>{text}</p>
 
           <button
-            className='like-btn'
+            className={isLiked ? 'like-btn liked' : 'like-btn'}
             onClick={() => addLike(post.id)}
           >
             <span className='like-count'>{post.likes}</span>
