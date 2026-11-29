@@ -2,10 +2,10 @@
 
 ## Current Status
 
-- Main features: Bun mini social app with posts, likes, rooms, SSE events.
-- Current task: Resolve TypeScript errors in `server.ts`.
-- Recent changes: Added global state types; fixed related strict type errors.
-- Next steps: None for `server.ts`.
+- Main features: Posts, likes, rooms, SSE, and name/text post search.
+- Current task: Search feature complete.
+- Recent changes: Added `/search?q=...`; fixed search input losing focus during typing.
+- Next steps: None.
 
 ## Important Rules
 
@@ -17,9 +17,9 @@
 
 ## Last Work Summary
 
-- Changed files: `server.ts`.
-- Verified: `bun build server.ts --target=bun --outdir=...` passed.
+- Changed files: `frontend/SearchMain.tsx`, `frontend/SidebarRight.tsx`, `server.ts`.
+- Verified: `bun check` passed.
 
 ## Next Task
 
-- Remaining TODO: Existing `script.ts` DOM type errors prevent full `bun check`; unrelated to current fix.
+- None.
