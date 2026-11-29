@@ -1,3 +1,6 @@
+export const API = 'http://localhost:8000';
+export const ROOM = 'sample';
+
 function intToHexColor(num: number): string {
   const MAX_COLOR = 0x1000000;
 

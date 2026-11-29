@@ -1,12 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { Post } from '../shared/types';
 import icon from './images/icon.svg';
-import { nameToHexColor, textLimit } from './script';
-
-const API = 'http://localhost:8000';
-const ROOM = 'sample';
-
-const likedPosts: string[] = [];
+import { API, ROOM, textLimit } from './script';
+import Timeline from './Timeline';
 
 export default function MainContent() {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -95,60 +91,11 @@ export default function MainContent() {
     showPosts();
   }
 
-  async function addLike(id: string) {
-    await fetch(API + '/posts/' + id + '/like?room=' + ROOM, { method: 'POST' });
-    likedPosts.push(id);
-    showPosts();
-  }
-
   async function showPosts() {
     const res = await fetch(API + '/posts?room=' + ROOM);
-    const posts: Post[] = await res.json();
+    const data: Post[] = await res.json();
 
-    setPosts(posts);
-  }
-
-  function Timeline() {
-    return (
-      <ul id='timeline'>
-        {posts.map(post => {
-          return <PostCard post={post} />;
-        })}
-      </ul>
-    );
-  }
-
-  function PostCard({ post }: { post: Post }) {
-    const name = post.name;
-    const text = post.text;
-    const color = nameToHexColor(name);
-    const time = new Date(post.createdAt).toLocaleTimeString();
-
-    const isLiked = likedPosts.includes(post.id);
-
-    return (
-      <li className='post'>
-        <div
-          className='avatar initial'
-          style={{ backgroundColor: color }}
-        ></div>
-
-        <div className='post-body'>
-          <span className='name'>{name}</span>
-
-          <span className='time'>{time}</span>
-
-          <p className='text'>{text}</p>
-
-          <button
-            className={isLiked ? 'like-btn liked' : 'like-btn'}
-            onClick={() => addLike(post.id)}
-          >
-            <span className='like-count'>{post.likes}</span>
-          </button>
-        </div>
-      </li>
-    );
+    setPosts(data);
   }
 
   useEffect(() => {
@@ -171,7 +118,10 @@ export default function MainContent() {
     <main className='main-contents'>
       <Header />
       <Compose />
-      <Timeline />
+      <Timeline
+        posts={posts}
+        showPosts={showPosts}
+      />
     </main>
   );
 }
