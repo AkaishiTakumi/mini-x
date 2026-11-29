@@ -10,7 +10,7 @@ import index from './frontend/index.html';
 
 const server = Bun.serve({
   port: Number(process.env['PORT']) || 8000,
-  development: true,
+  development: process.env['NODE_ENV'] !== 'production',
 
   routes: {
     '/': index,

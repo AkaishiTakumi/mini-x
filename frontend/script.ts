@@ -1,4 +1,5 @@
-export const API = 'http://localhost:8000';
+// export const API = 'http://localhost:8000';
+export const API = 'https://mini-x-cxnn.onrender.com';
 export const ROOM = 'sample';
 
 function intToHexColor(num: number): string {
