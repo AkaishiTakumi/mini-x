@@ -22,3 +22,4 @@
 <https://dev.classmethod.jp/articles/typescript-d-ts>
 - 初めて、RouterProviderを使ってみた。
 - 初めて、renderでデプロイしてみた。
+設定ファイルをほとんど変えずにできるみたいだったのでrenderを選んだ。
