@@ -3,7 +3,7 @@
   "bracketSameLine": false,
   "checkIgnorePragma": false,
   "embeddedLanguageFormatting": "auto",
-  "endOfLine": "lf",
+  "endOfLine": "crlf",
   "experimentalOperatorPosition": "start",
   "experimentalTernaries": true,
   "htmlWhitespaceSensitivity": "css",

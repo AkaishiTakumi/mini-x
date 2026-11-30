@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Post } from '../shared/types';
 import icon from './images/icon.svg';
-import { API, ROOM, textLimit } from './script';
+import { ROOM, textLimit } from './script';
 import Timeline from './Timeline';
 
 export default function MainContent() {
@@ -79,7 +79,7 @@ export default function MainContent() {
   }
 
   async function addPost(name: string, text: string) {
-    await fetch(API + '/posts?room=' + ROOM, {
+    await fetch('/posts?room=' + ROOM, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -90,7 +90,7 @@ export default function MainContent() {
   }
 
   async function showPosts() {
-    const res = await fetch(API + '/posts?room=' + ROOM);
+    const res = await fetch('/posts?room=' + ROOM);
     const data: Post[] = await res.json();
 
     setPosts(data);
@@ -101,7 +101,7 @@ export default function MainContent() {
   }, []);
 
   useEffect(() => {
-    const eventSource = new EventSource(API + '/posts/events?room=' + ROOM);
+    const eventSource = new EventSource('/posts/events?room=' + ROOM);
     eventSource.onmessage = event => {
       console.log('Received event:', event.data);
       showPosts();

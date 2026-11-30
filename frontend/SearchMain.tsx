@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import type { Post } from '../shared/types';
 import Timeline from './Timeline';
-import { API, ROOM } from './script';
+import { ROOM } from './script';
 
 function SearchHeader({
   query,
@@ -64,7 +64,7 @@ export default function SearchMain() {
   }
 
   async function showPosts() {
-    const response = await fetch(API + '/posts?room=' + ROOM);
+    const response = await fetch('/posts?room=' + ROOM);
     const data: Post[] = await response.json();
     const normalizedQuery = searchWord.trim().toLocaleLowerCase();
     const matchedPosts =
