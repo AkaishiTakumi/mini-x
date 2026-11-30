@@ -1,5 +1,5 @@
 import type { Post } from '../shared/types';
-import { API, ROOM, nameToHexColor } from './script';
+import { ROOM, nameToHexColor } from './script';
 
 const likedPosts: string[] = [];
 
@@ -11,7 +11,7 @@ export default function Timeline({
   showPosts: () => void;
 }) {
   async function addLike(id: string) {
-    await fetch(API + '/posts/' + id + '/like?room=' + ROOM, { method: 'POST' });
+    await fetch('/posts/' + id + '/like?room=' + ROOM, { method: 'POST' });
     likedPosts.push(id);
     showPosts();
   }
