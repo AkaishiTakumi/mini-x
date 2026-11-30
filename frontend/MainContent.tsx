@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import type { Post } from '../shared/types';
 import icon from './images/icon.svg';
-import { ROOM, textLimit } from './script';
+import { ROOM } from './script';
 import Timeline from './Timeline';
+
+const MAX_TEXT_LENGTH = 140;
 
 export default function MainContent() {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -38,6 +40,18 @@ export default function MainContent() {
       setText('');
     }
 
+    const textLength = text.length;
+
+    let textLimitColor = 'black';
+    let displayNumber = MAX_TEXT_LENGTH - textLength;
+
+    if (textLength > MAX_TEXT_LENGTH) {
+      textLimitColor = 'red';
+      displayNumber = textLength - MAX_TEXT_LENGTH;
+    } else {
+      textLimitColor = 'black';
+    }
+
     return (
       <div className='compose'>
         <img
@@ -59,13 +73,17 @@ export default function MainContent() {
             name=''
             id='text-input'
             placeholder='ポストしましょう'
-            onInput={() => textLimit()}
             onKeyDown={e => handleKeyDown(e)}
             value={text}
             onChange={e => setText(e.target.value)}
           ></textarea>
 
-          <div id='text-limit'></div>
+          <div
+            id='text-limit'
+            style={{ color: textLimitColor }}
+          >
+            {displayNumber}
+          </div>
 
           <button
             id='post-btn'

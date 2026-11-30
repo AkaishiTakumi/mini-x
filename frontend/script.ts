@@ -1,5 +1,4 @@
-// export const API = 'http://localhost:8000';
-export const API = 'https://mini-x-cxnn.onrender.com';
+export const API = 'http://localhost:8000';
 export const ROOM = 'sample';
 
 function intToHexColor(num: number): string {
@@ -21,21 +20,4 @@ function nameToHexColor(name: string): string {
   return intToHexColor(hash);
 }
 
-async function textLimit() {
-  const limitDisplay = document.getElementById('text-limit') as HTMLDivElement;
-  const textInput = document.getElementById('text-input') as HTMLTextAreaElement;
-  const maxLength = 140;
-
-  let displayNumber = maxLength - textInput.value.length;
-
-  if (textInput.value.length > maxLength) {
-    limitDisplay.style.color = 'red';
-    displayNumber = textInput.value.length - maxLength;
-  } else {
-    limitDisplay.style.color = 'black';
-  }
-
-  limitDisplay.textContent = String(displayNumber);
-}
-
-export { nameToHexColor, textLimit };
+export { nameToHexColor };
